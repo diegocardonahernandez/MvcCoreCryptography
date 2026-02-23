@@ -1,0 +1,58 @@
+﻿@{
+    ViewData["Title"] = "Register";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card bg-dark text-light shadow">
+                <div class="card-body p-4">
+                    <h2 class="card-title text-center mb-4">Crear Cuenta</h2>
+
+                    @if (ViewData["MENSAJE"] != null)
+                    {
+                        <div class="alert alert-success" role="alert">
+                            @ViewData["MENSAJE"]
+                        </div>
+                    }
+
+                    <form asp-action="Register" method="post">
+                        <div class="mb-3">
+                            <label for="nombre" class="form-label">Nombre</label>
+                            <input type="text" class="form-control bg-dark text-light border-secondary"
+                                   id="nombre" name="nombre" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email</label>
+                            <input type="email" class="form-control bg-dark text-light border-secondary"
+                                   id="email" name="email" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="imagen" class="form-label">Imagen (URL)</label>
+                            <input type="text" class="form-control bg-dark text-light border-secondary"
+                                   id="imagen" name="imagen" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="password" class="form-label">Contraseña</label>
+                            <input type="password" class="form-control bg-dark text-light border-secondary"
+                                   id="password" name="password" />
+                        </div>
+
+                        <div class="d-grid gap-2 mt-4">
+                            <button type="submit" class="btn btn-light">Registrar</button>
+                        </div>
+                    </form>
+
+                    <div class="text-center mt-3">
+                        <small class="text-muted">
+                            ¿Ya tienes cuenta? <a asp-action="Login" class="text-light">Inicia sesión</a>
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

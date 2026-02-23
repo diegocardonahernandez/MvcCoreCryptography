@@ -1,0 +1,63 @@
+﻿@model MvcCoreCryptography.Models.Usuario
+
+@{
+    ViewData["Title"] = "Login";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card bg-dark text-light shadow">
+                <div class="card-body p-4">
+                    <h2 class="card-title text-center mb-4">Iniciar Sesión</h2>
+
+                    @if (ViewData["MENSAJE"] != null)
+                    {
+                        <div class="alert alert-danger" role="alert">
+                            @ViewData["MENSAJE"]
+                        </div>
+                    }
+
+                    @if (Model != null)
+                    {
+                        <div class="alert alert-success text-center" role="alert">
+                            <h5>¡Bienvenido, @Model.Nombre!</h5>
+                            @if (!string.IsNullOrEmpty(Model.Imagen))
+                            {
+                                <img src="@Model.Imagen" alt="@Model.Nombre"
+                                     class="rounded-circle mt-2" style="width: 80px; height: 80px; object-fit: cover;" />
+                            }
+                            <p class="mb-0 mt-2"><small>@Model.Email</small></p>
+                        </div>
+                    }
+                    else
+                    {
+                        <form asp-action="Login" method="post">
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Email</label>
+                                <input type="email" class="form-control bg-dark text-light border-secondary"
+                                       id="email" name="email" required autofocus />
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="password" class="form-label">Contraseña</label>
+                                <input type="password" class="form-control bg-dark text-light border-secondary"
+                                       id="password" name="password" required />
+                            </div>
+
+                            <div class="d-grid gap-2 mt-4">
+                                <button type="submit" class="btn btn-light">Ingresar</button>
+                            </div>
+                        </form>
+
+                        <div class="text-center mt-3">
+                            <small class="text-muted">
+                                ¿No tienes cuenta? <a asp-action="Register" class="text-light">Regístrate aquí</a>
+                            </small>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
